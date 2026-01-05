@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workshop Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="branding">
+        <p class="eyebrow">AI Workshop</p>
+        <h1>AI Workshop Registration</h1>
+        <p class="subtitle">Register to confirm your participation.</p>
+      </div>
+      <div class="badge" aria-label="Event date">10-01-2026</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="event-card" aria-labelledby="event-title">
+      <div>
+        <h2 id="event-title">Event Details</h2>
+        <p class="event-date">Date: <strong>10-01-2026</strong></p>
+        <p class="event-description">
+          Join us for a focused workshop on applied AI methods, policy considerations, and practical demonstrations.
+          The session is designed for researchers, practitioners, and administrators looking to strengthen their AI readiness.
+        </p>
+      </div>
+      <div class="meta">
+        <p><strong>Format:</strong> In-person workshop</p>
+        <p><strong>Venue:</strong> Innovation Hall, Academic Block</p>
+        <p><strong>Seats:</strong> Limited — kindly register early.</p>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="registration-heading">
+      <div class="form-header">
+        <h2 id="registration-heading">Registration Form</h2>
+        <p>Please provide accurate details. All fields are mandatory.</p>
+      </div>
+      <form id="registration-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required />
+            <p class="error" id="fullName-error" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="designation">Designation</label>
+            <input type="text" id="designation" name="designation" autocomplete="organization-title" required />
+            <p class="error" id="designation-error" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="e.g., +91 98765 43210" required />
+            <p class="error" id="phone-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <label class="checkbox">
+            <input type="checkbox" id="confirmation" name="confirmation" required />
+            <span>I confirm the above details are correct</span>
+          </label>
+          <p class="error" id="confirmation-error" aria-live="polite"></p>
+          <button type="submit" class="primary">Register</button>
+        </div>
+        <div class="status" aria-live="polite" aria-atomic="true" id="form-status"></div>
+      </form>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="admin-heading">
+      <button class="collapsible" aria-expanded="false" aria-controls="admin-content" id="admin-toggle">
+        <span id="admin-heading">View Registrations (Admin)</span>
+        <span class="chevron" aria-hidden="true">▸</span>
+      </button>
+      <div id="admin-content" hidden>
+        <div class="admin-actions">
+          <button type="button" id="export-csv" class="ghost">Export CSV</button>
+          <button type="button" id="clear-all" class="danger">Clear All</button>
+        </div>
+        <div class="table-wrapper" role="region" aria-live="polite">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Designation</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Time</th>
+                <th scope="col">Reg ID</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-body">
+              <tr class="empty-row"><td colspan="5">No registrations yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p class="eyebrow">AI Workshop</p>
+        <p>Coordinated by the Center for Applied AI.</p>
+      </div>
+      <p class="small-text">No data is transmitted to any server. Stored locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
